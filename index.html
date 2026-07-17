@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieMatch - Rekomendasi Film</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="welcome-screen">
+            <div class="emoji-icon">🎬</div>
+            <h1>MovieMatch</h1>
+            <p class="subtitle">Your Mood, Our Match!</p>
+            
+            <div class="card form-card">
+                <h2 class="card-title">Selamat Datang!</h2>
+                
+                <div class="form-group">
+                    <label for="userName">Nama Anda:</label>
+                    <input type="text" id="userName" placeholder="Masukkan nama...">
+                </div>
+
+                <div class="form-group">
+                    <label for="userAge">Usia Anda:</label>
+                    <input type="number" id="userAge" placeholder="Masukkan usia..." min="1" max="100">
+                </div>
+
+                <button class="btn btn-primary" onclick="startCriteria()" id="startBtn">
+                    Mulai Cari Film
+                </button>
+            </div>
+            
+            <div class="main-tagline">
+                <br>
+                <strong>Find Films That Feel Right</strong>
+                <p>Rekomendasi film yang disesuaikan dengan mood, usia, genre favorit, tahun rilis, dan rating pilihanmu.</p>
+            </div>
+
+            <div class="tagline-section">
+                <div class="feature-tags">
+                    <p class="tags-title">Powered by:</p>
+                    <div class="tag-container">
+                        <span>Smart Matching Algorithm</span>
+                        <span>Personalized Filters</span>
+                        <span>Age-appropriate Recommendations</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Criteria Screen -->
+        <div id="criteriaScreen" class="criteria-screen hidden">
+            <h2>Hai <span id="displayName"></span>! 👋</h2>
+            <p class="subtitle">Ayo tentukan preferensi film yang kamu inginkan</p>
+
+            <div class="card">
+                <!-- Genre Selection -->
+                <div class="criteria-section">
+                    <div class="section-title">
+                        <span>Genre Favorit</span>
+                    </div>
+                    <div class="genre-grid" id="genreGrid"></div>
+                </div>
+
+                <!-- Mood Selection -->
+                <div class="criteria-section">
+                    <div class="section-title">
+                        <span>Mood Saat Ini</span>
+                    </div>
+                    <div class="mood-grid" id="moodGrid"></div>
+                </div>
+
+                <!-- Rating Slider -->
+                <div class="slider-group">
+                    <div class="section-title">
+                        <span>Minimum Rating</span>
+                    </div>
+                    <div class="slider-value" id="ratingValue">7.0</div>
+                    <input type="range" id="ratingSlider" min="5" max="9.5" step="0.5" value="7">
+                </div>
+
+                <!-- Duration Slider -->
+                <div class="slider-group">
+                    <div class="section-title">
+                        <span>Maksimal Durasi</span>
+                    </div>
+                    <div class="slider-value" id="durationValue">180 menit</div>
+                    <input type="range" id="durationSlider" min="60" max="180" step="10" value="180">
+                </div>
+
+                <!-- Year Range Slider -->
+                <div class="slider-group">
+                    <div class="section-title">
+                        <span>Tahun Rilis</span>
+                    </div>
+                    <div class="slider-value" id="yearValue">2000 - 2024</div>
+                    <div class="year-sliders">
+                        <input type="range" id="yearMinSlider" min="1990" max="2024" value="2000">
+                        <input type="range" id="yearMaxSlider" min="1990" max="2024" value="2024">
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="backToWelcome()">
+                    ← Kembali
+                </button>
+                <button class="btn btn-primary" onclick="getRecommendations()">
+                    Cari Rekomendasi!
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="results-screen hidden">
+            <div class="results-header">
+                <h2>Rekomendasi untuk <span id="resultName"></span> ✨</h2>
+                <p class="subtitle" id="resultCount"></p>
+            </div>
+
+            <div id="loadingIndicator" class="card loading">
+                <div class="loading-spinner"></div>
+                <p>Mencari film terbaik untukmu dari MovieMatch...</p>
+            </div>
+
+            <div id="movieGrid" class="movie-grid"></div>
+
+            <div id="noResults" class="card no-results hidden">
+                <div class="no-results-icon">😔</div>
+                <h3>Tidak Ada Film yang Cocok</h3>
+                <p>Coba ubah kriteria pencarian atau filter usia</p>
+                <button class="btn btn-primary" onclick="backToCriteria()">
+                    Ubah Kriteria
+                </button>
+            </div>
+
+            <div class="btn-group" id="resultButtons" style="display:none;">
+                <button class="btn btn-secondary" onclick="backToCriteria()">
+                    ← Ubah Kriteria
+                </button>
+                <button class="btn btn-primary" onclick="resetApp()">
+                    Cari Lagi 🔄
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
